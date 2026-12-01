@@ -1,0 +1,236 @@
+# baili-desktop —— 电脑专用 · 只有自家节点
+# VERSION: v202612011319-bw
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+external-controller: 127.0.0.1:9090
+unified-delay: true
+tcp-concurrent: true
+
+profile:
+  store-selected: true
+  store-fake-ip: false
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "+.lan"
+    - "+.local"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "+.telegram.org"
+    - "+.t.me"
+    - "+.tdesktop.com"
+    - "+.telegra.ph"
+    - "+.telegram.me"
+    - "+.stun.*.*"
+    - "+.stun.*.*.*"
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  fallback:
+    - 1.1.1.1
+    - 8.8.8.8
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+
+proxies:
+  - name: "🏠我家-US"
+    type: hysteria2
+    server: 216.167.7.130
+    port: 2088
+    password: "Hy2Pass2026"
+    obfs: salamander
+    obfs-password: ObfsPass2026
+    sni: "www.bing.com"
+    skip-cert-verify: true
+    alpn:
+      - h3
+    up: "30 Mbps"
+    down: "80 Mbps"
+
+proxy-groups:
+  - name: "🏠我们家"
+    type: select
+    proxies:
+      - "🏠我家-US"
+      - DIRECT
+  - name: "🤖AI"
+    type: select
+    proxies:
+      - "🏠我家-US"
+      - "🏠我们家"
+      - DIRECT
+  - name: "🛑广告"
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+
+rules:
+  - DOMAIN-SUFFIX,doubleclick.net,🛑广告
+  - DOMAIN-SUFFIX,googlesyndication.com,🛑广告
+  - DOMAIN-SUFFIX,googleadservices.com,🛑广告
+  - DOMAIN-KEYWORD,analytics,🛑广告
+  - DOMAIN-SUFFIX,umeng.com,🛑广告
+  - DOMAIN-SUFFIX,cnzz.com,🛑广告
+
+  - DOMAIN-SUFFIX,google.com,🤖AI
+  - DOMAIN-SUFFIX,googleapis.com,🤖AI
+  - DOMAIN-SUFFIX,gstatic.com,🤖AI
+  - DOMAIN-SUFFIX,googleusercontent.com,🤖AI
+  - DOMAIN-SUFFIX,googlevideo.com,🤖AI
+  - DOMAIN-SUFFIX,ggpht.com,🤖AI
+  - DOMAIN-SUFFIX,gvt1.com,🤖AI
+  - DOMAIN-SUFFIX,gvt2.com,🤖AI
+  - DOMAIN-SUFFIX,withgoogle.com,🤖AI
+  - DOMAIN-SUFFIX,ai.google.dev,🤖AI
+  - DOMAIN-SUFFIX,anthropic.com,🤖AI
+  - DOMAIN-SUFFIX,claude.ai,🤖AI
+  - DOMAIN-SUFFIX,openai.com,🤖AI
+  - DOMAIN-SUFFIX,chatgpt.com,🤖AI
+  - DOMAIN-SUFFIX,oaistatic.com,🤖AI
+  - DOMAIN-SUFFIX,oaiusercontent.com,🤖AI
+  - DOMAIN-SUFFIX,perplexity.ai,🤖AI
+  - DOMAIN-SUFFIX,x.ai,🤖AI
+  - DOMAIN-SUFFIX,groq.com,🤖AI
+  - DOMAIN-SUFFIX,together.xyz,🤖AI
+  - DOMAIN-SUFFIX,huggingface.co,🤖AI
+  - DOMAIN-SUFFIX,deepseek.com,🤖AI
+
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-KEYWORD,baidu,DIRECT
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+  - DOMAIN-SUFFIX,tencent.com,DIRECT
+  - DOMAIN-SUFFIX,taobao.com,DIRECT
+  - DOMAIN-SUFFIX,tmall.com,DIRECT
+  - DOMAIN-SUFFIX,alipay.com,DIRECT
+  - DOMAIN-SUFFIX,bilibili.com,DIRECT
+  - DOMAIN-SUFFIX,zhihu.com,DIRECT
+  - DOMAIN-SUFFIX,jd.com,DIRECT
+  - DOMAIN-SUFFIX,163.com,DIRECT
+  - DOMAIN-SUFFIX,aliyun.com,DIRECT
+  - DOMAIN-SUFFIX,aliyuncs.com,DIRECT
+  - DOMAIN-SUFFIX,myqcloud.com,DIRECT
+  - DOMAIN-SUFFIX,microsoft.com,DIRECT
+  - DOMAIN-SUFFIX,windowsupdate.com,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+
+
+  # Telegram
+  - DOMAIN-SUFFIX,telegram.org,🏠我们家
+  - DOMAIN-SUFFIX,t.me,🏠我们家
+  - DOMAIN-SUFFIX,telegram.me,🏠我们家
+  - DOMAIN-SUFFIX,tdesktop.com,🏠我们家
+  - DOMAIN-SUFFIX,telegra.ph,🏠我们家
+  - IP-CIDR,91.108.4.0/22,🏠我们家,no-resolve
+  - IP-CIDR,91.108.8.0/22,🏠我们家,no-resolve
+  - IP-CIDR,91.108.12.0/22,🏠我们家,no-resolve
+  - IP-CIDR,91.108.16.0/22,🏠我们家,no-resolve
+  - IP-CIDR,91.108.20.0/22,🏠我们家,no-resolve
+  - IP-CIDR,91.108.56.0/22,🏠我们家,no-resolve
+  - IP-CIDR,149.154.160.0/20,🏠我们家,no-resolve
+  - IP-CIDR,95.161.64.0/20,🏠我们家,no-resolve
+  - IP-CIDR6,2001:b28:f23d::/48,🏠我们家,no-resolve
+  - IP-CIDR6,2001:67c:4e8::/48,🏠我们家,no-resolve
+
+  # 视频
+  - DOMAIN-SUFFIX,youtube.com,🏠我们家
+  - DOMAIN-SUFFIX,youtu.be,🏠我们家
+  - DOMAIN-SUFFIX,ytimg.com,🏠我们家
+  - DOMAIN-SUFFIX,yt3.ggpht.com,🏠我们家
+  - DOMAIN-SUFFIX,netflix.com,🏠我们家
+  - DOMAIN-SUFFIX,nflxvideo.net,🏠我们家
+  - DOMAIN-SUFFIX,nflximg.net,🏠我们家
+  - DOMAIN-SUFFIX,nflxext.com,🏠我们家
+  - DOMAIN-SUFFIX,twitch.tv,🏠我们家
+  - DOMAIN-SUFFIX,ttvnw.net,🏠我们家
+  - DOMAIN-SUFFIX,vimeo.com,🏠我们家
+  - DOMAIN-SUFFIX,dailymotion.com,🏠我们家
+  - DOMAIN-SUFFIX,disneyplus.com,🏠我们家
+  - DOMAIN-SUFFIX,hbomax.com,🏠我们家
+  - DOMAIN-SUFFIX,primevideo.com,🏠我们家
+
+  # TikTok
+  - DOMAIN-SUFFIX,tiktok.com,🏠我们家
+  - DOMAIN-SUFFIX,tiktokcdn.com,🏠我们家
+  - DOMAIN-SUFFIX,tiktokv.com,🏠我们家
+  - DOMAIN-SUFFIX,tiktokcdn-us.com,🏠我们家
+  - DOMAIN-SUFFIX,byteoversea.com,🏠我们家
+  - DOMAIN-SUFFIX,ibytedtos.com,🏠我们家
+  - DOMAIN-SUFFIX,muscdn.com,🏠我们家
+  - DOMAIN-SUFFIX,musical.ly,🏠我们家
+
+  # 社交
+  - DOMAIN-SUFFIX,twitter.com,🏠我们家
+  - DOMAIN-SUFFIX,x.com,🏠我们家
+  - DOMAIN-SUFFIX,twimg.com,🏠我们家
+  - DOMAIN-SUFFIX,t.co,🏠我们家
+  - DOMAIN-SUFFIX,tweetdeck.com,🏠我们家
+  - DOMAIN-SUFFIX,facebook.com,🏠我们家
+  - DOMAIN-SUFFIX,fbcdn.net,🏠我们家
+  - DOMAIN-SUFFIX,fb.com,🏠我们家
+  - DOMAIN-SUFFIX,fbsbx.com,🏠我们家
+  - DOMAIN-SUFFIX,messenger.com,🏠我们家
+  - DOMAIN-SUFFIX,instagram.com,🏠我们家
+  - DOMAIN-SUFFIX,cdninstagram.com,🏠我们家
+  - DOMAIN-SUFFIX,ig.me,🏠我们家
+  - DOMAIN-SUFFIX,reddit.com,🏠我们家
+  - DOMAIN-SUFFIX,redd.it,🏠我们家
+  - DOMAIN-SUFFIX,redditmedia.com,🏠我们家
+  - DOMAIN-SUFFIX,redditstatic.com,🏠我们家
+  - DOMAIN-SUFFIX,discord.com,🏠我们家
+  - DOMAIN-SUFFIX,discordapp.com,🏠我们家
+  - DOMAIN-SUFFIX,discord.gg,🏠我们家
+  - DOMAIN-SUFFIX,discordapp.net,🏠我们家
+  - DOMAIN-SUFFIX,whatsapp.com,🏠我们家
+  - DOMAIN-SUFFIX,whatsapp.net,🏠我们家
+  - DOMAIN-SUFFIX,wa.me,🏠我们家
+  - DOMAIN-SUFFIX,snapchat.com,🏠我们家
+  - DOMAIN-SUFFIX,sc-cdn.net,🏠我们家
+  - DOMAIN-SUFFIX,pinterest.com,🏠我们家
+  - DOMAIN-SUFFIX,pinimg.com,🏠我们家
+  - DOMAIN-SUFFIX,linkedin.com,🏠我们家
+  - DOMAIN-SUFFIX,licdn.com,🏠我们家
+  - DOMAIN-SUFFIX,tumblr.com,🏠我们家
+
+  # 其他常用
+  - DOMAIN-SUFFIX,wikipedia.org,🏠我们家
+  - DOMAIN-SUFFIX,wikimedia.org,🏠我们家
+  - DOMAIN-SUFFIX,medium.com,🏠我们家
+  - DOMAIN-SUFFIX,substack.com,🏠我们家
+  - DOMAIN-SUFFIX,spotify.com,🏠我们家
+  - DOMAIN-SUFFIX,scdn.co,🏠我们家
+  - DOMAIN-SUFFIX,soundcloud.com,🏠我们家
+  - DOMAIN-SUFFIX,amazon.com,🏠我们家
+  - DOMAIN-SUFFIX,media-amazon.com,🏠我们家
+  - DOMAIN-SUFFIX,ssl-images-amazon.com,🏠我们家
+  - DOMAIN-SUFFIX,ebay.com,🏠我们家
+  - DOMAIN-SUFFIX,aliexpress.com,🏠我们家
+  - DOMAIN-SUFFIX,etsy.com,🏠我们家
+  - DOMAIN-SUFFIX,imdb.com,🏠我们家
+  - DOMAIN-SUFFIX,stackoverflow.com,🏠我们家
+  - DOMAIN-SUFFIX,stackexchange.com,🏠我们家
+  - DOMAIN-SUFFIX,quora.com,🏠我们家
+  - DOMAIN-SUFFIX,dropbox.com,🏠我们家
+  - DOMAIN-SUFFIX,onedrive.com,🏠我们家
+  - DOMAIN-SUFFIX,notion.so,🏠我们家
+  - DOMAIN-SUFFIX,figma.com,🏠我们家
+  - DOMAIN-SUFFIX,canva.com,🏠我们家
+  - DOMAIN-SUFFIX,patreon.com,🏠我们家
+  - DOMAIN-SUFFIX,onlyfans.com,🏠我们家
+  - DOMAIN-SUFFIX,pornhub.com,🏠我们家
+  - DOMAIN-SUFFIX,xvideos.com,🏠我们家
+  - GEOIP,CN,DIRECT
+  - GEOIP,LAN,DIRECT,no-resolve
+  - MATCH,🏠我们家
