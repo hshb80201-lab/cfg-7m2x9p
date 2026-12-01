@@ -1,5 +1,5 @@
 # baili-desktop —— 电脑专用 · 只有自家节点
-# VERSION: v202612011319-bw
+# VERSION: v202612012219-bw2
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -52,8 +52,8 @@ proxies:
     skip-cert-verify: true
     alpn:
       - h3
-    up: "30 Mbps"
-    down: "80 Mbps"
+    up: "200 Mbps"
+    down: "500 Mbps"
 
 proxy-groups:
   - name: "🏠我们家"
